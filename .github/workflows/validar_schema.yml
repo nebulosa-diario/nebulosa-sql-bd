@@ -1,0 +1,47 @@
+name: Validar schema do banco
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  validar-schema:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_DB: nebulosa_ci
+          POSTGRES_USER: nebulosa_ci
+          POSTGRES_PASSWORD: nebulosa_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U nebulosa_ci -d nebulosa_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - name: Baixar os arquivos do repositório
+        uses: actions/checkout@v6
+
+      - name: Instalar o cliente PostgreSQL
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes postgresql-client
+
+      - name: Executar o script do schema
+        env:
+          PGPASSWORD: nebulosa_ci
+        run: |
+          psql \
+            --host localhost \
+            --port 5432 \
+            --username nebulosa_ci \
+            --dbname nebulosa_ci \
+            --set ON_ERROR_STOP=1 \
+            --file script-schema.sql
