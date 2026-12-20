@@ -1,6 +1,6 @@
-CREATE TABLE IF NOT EXISTS Emocao (
+CREATE TABLE tb_emocao (
 	id UUID PRIMARY KEY,
-	cod_registro UUID REFERENCES Registro(id) UNIQUE NOT NULL,
-	estado ESTADOS NOT NULL,
+	cod_registro UUID UNIQUE NOT NULL REFERENCES tb_registro(id) ON DELETE CASCADE,
+	estado emocao_estado NOT NULL,
 	data_hora TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
 );

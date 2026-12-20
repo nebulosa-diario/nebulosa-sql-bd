@@ -1,7 +1,7 @@
-CREATE TABLE IF NOT EXISTS Registro (
+CREATE TABLE tb_registro (
 	id UUID PRIMARY KEY,
-	cod_usuario UUID REFERENCES Usuario(id) NOT NULL,
-	cod_localizacao UUID REFERENCES Localizacao(id),
+	cod_usuario UUID NOT NULL REFERENCES tb_usuario(id) ON DELETE CASCADE,
+	cod_localizacao UUID REFERENCES tb_localizacao(id),
 	titulo TEXT,
 	conteudo TEXT,
 	momento_em TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
