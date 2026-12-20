@@ -1,4 +1,4 @@
-CREATE TABLE IF NOT EXISTS Localizacao (
+CREATE TABLE tb_localizacao (
 	id UUID PRIMARY KEY,
 	cod_google VARCHAR(255),
 	latitude NUMERIC(10,7) NOT NULL,

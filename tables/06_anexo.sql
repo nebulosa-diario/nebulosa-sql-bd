@@ -1,7 +1,7 @@
-CREATE TABLE IF NOT EXISTS Anexo (
+CREATE TABLE tb_anexo (
 	id UUID PRIMARY KEY,
-	cod_registro UUID REFERENCES Registro(id) NOT NULL,
-	tipo TIPOS NOT NULL,
+	cod_registro UUID NOT NULL REFERENCES tb_registro(id) ON DELETE CASCADE,
+	tipo anexo_tipo NOT NULL,
 	legenda VARCHAR(255),
 	url VARCHAR(500) NOT NULL,
 	formato VARCHAR(255) NOT NULL,

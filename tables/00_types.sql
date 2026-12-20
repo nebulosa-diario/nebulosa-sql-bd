@@ -1,13 +1,13 @@
-CREATE TYPE TIPOS AS ENUM (
-	'imagem',
-	'video',
-	'audio'
+CREATE TYPE anexo_tipo AS ENUM (
+	'IMAGEM',
+	'VIDEO',
+	'AUDIO'
 );
 
-CREATE TYPE ESTADOS AS ENUM (
-	'pessimo',
-	'triste',
-	'neutro',
-	'alegre',
-	'radiante'
+CREATE TYPE emocao_estado AS ENUM (
+	'PESSIMO',
+	'TRISTE',
+	'NEUTRO',
+	'ALEGRE',
+	'RADIANTE'
 );
